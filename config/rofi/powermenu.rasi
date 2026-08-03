@@ -1,0 +1,42 @@
+/* Power menu — STANDALONE fullscreen overlay (click anywhere outside dismisses).
+   The box is positioned top-right purely via window padding + calc(), no spacer
+   boxes (those collapse rofi's layout here). Shallow tree like rofi's shipped
+   fullscreen theme, which is known to render on this build. */
+
+* {
+    background-color: transparent;
+    text-color:       #cdd6f4;
+    margin:  0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    fullscreen:       true;
+    background-color: #11111b59;                 /* crust @ ~35% — dims + catches outside clicks */
+    children:         [ listview ];
+    /* top right bottom left — left/bottom calc() pin a 240x220 box to the top-right.
+       top 42 = waybar margin(6)+height(36); right 10 = waybar right margin. */
+    padding: 42px 10px calc(100% - 296px) calc(100% - 250px);
+}
+
+listview {
+    background-color: #1e1e2e;
+    border:           2px;
+    border-color:     #cba6f7;
+    border-radius:    16px;
+    padding:          8px;
+    lines:        5;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    spacing:      4px;
+}
+
+element {
+    padding:       10px 12px;
+    border-radius: 10px;
+    spacing:       10px;
+}
+element selected { background-color: #cba6f7; text-color: #11111b; }
+element-text     { vertical-align: 0.5; }

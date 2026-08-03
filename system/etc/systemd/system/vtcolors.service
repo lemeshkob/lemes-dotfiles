@@ -1,0 +1,19 @@
+[Unit]
+Description=Catppuccin Mocha palette for Linux VTs
+DefaultDependencies=no
+# Run AFTER Plymouth releases the console — plymouth-quit resets the VT palette
+# to default ANSI, which wipes the Mocha colors if we run earlier (sysinit).
+After=systemd-vconsole-setup.service plymouth-quit.service plymouth-quit-wait.service
+Before=greetd.service getty@.service
+ConditionPathExists=/etc/vconsole-mocha.palette
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/setvtrgb /etc/vconsole-mocha.palette
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty0
+
+[Install]
+WantedBy=multi-user.target

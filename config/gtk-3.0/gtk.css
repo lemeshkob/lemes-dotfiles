@@ -1,0 +1,56 @@
+/* Catppuccin Mocha for GTK3 apps (gsimplecal, pavucontrol, file pickers, …) */
+@define-color base     #1e1e2e;
+@define-color mantle   #181825;
+@define-color crust    #11111b;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color overlay0 #6c7086;
+@define-color text     #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color mauve    #cba6f7;
+@define-color peach    #fab387;
+@define-color red      #f38ba8;
+
+window, .background, popover, dialog, menu {
+  background-color: @base;
+  color: @text;
+}
+
+label { color: @text; }
+separator { background-color: @surface0; }
+
+button {
+  background-color: transparent;
+  background-image: none;
+  color: @text;
+  border: none;
+  box-shadow: none;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+button:hover   { background-color: alpha(@mauve, 0.20); color: @text; }
+button:active,
+button:checked { background-color: @mauve; color: @crust; }
+
+/* ---- Calendar grid (the gsimplecal popup) ---- */
+calendar {
+  background-color: @base;
+  color: @text;
+  padding: 4px;
+}
+calendar:indeterminate {           /* days bleeding in from other months */
+  color: @overlay0;
+}
+calendar.highlight {               /* today */
+  color: @peach;
+  font-weight: bold;
+}
+calendar:selected {                /* the picked day */
+  background-color: @mauve;
+  color: @crust;
+  border-radius: 6px;
+}
+calendar:hover {
+  background-color: alpha(@mauve, 0.18);
+  border-radius: 6px;
+}

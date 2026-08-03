@@ -1,0 +1,17 @@
+# history / caches / state that must never be published
+*_history
+.*_history
+*.bak
+*.corrupt.bak
+*.log
+.cache/
+__pycache__/
+
+# secrets — belt and braces
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*credentials*
+*secret*
+*token*

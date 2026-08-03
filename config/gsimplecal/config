@@ -1,0 +1,6 @@
+# gsimplecal — popup calendar launched from the waybar clock
+close_on_unfocus=true
+close_on_calendar_change=false
+mainformat=%A, %d %B %Y
+clock_format=%H:%M:%S
+# follows your GTK theme — install a Catppuccin GTK theme to match the rice

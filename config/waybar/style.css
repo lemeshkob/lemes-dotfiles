@@ -1,0 +1,138 @@
+/* Catppuccin Mocha — mauve accent */
+@define-color base    #1e1e2e;
+@define-color mantle  #181825;
+@define-color crust   #11111b;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color surface2 #585b70;
+@define-color text    #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color overlay1 #7f849c;
+@define-color mauve   #cba6f7;
+@define-color red     #f38ba8;
+@define-color peach   #fab387;
+@define-color yellow  #f9e2af;
+@define-color green   #a6e3a1;
+@define-color blue    #89b4fa;
+@define-color pink    #f5c2e7;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font";
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar { background: transparent; color: @text; }
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: @base;
+  border-radius: 12px;
+  padding: 0 6px;
+}
+
+/* ---- Workspaces (custom clickable buttons) ---- */
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5 {
+  color: @overlay1;              /* empty = dimmed */
+  padding: 0 9px;
+  margin: 4px 1px;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+}
+#custom-ws1.occupied, #custom-ws2.occupied, #custom-ws3.occupied,
+#custom-ws4.occupied, #custom-ws5.occupied {
+  color: @text;
+}
+#custom-ws1.active, #custom-ws2.active, #custom-ws3.active,
+#custom-ws4.active, #custom-ws5.active {
+  background: @mauve;
+  color: @crust;
+}
+#custom-ws1:hover, #custom-ws2:hover, #custom-ws3:hover,
+#custom-ws4:hover, #custom-ws5:hover {
+  background: rgba(203, 166, 247, 0.18);
+  color: @text;
+}
+
+#window { color: @subtext0; padding: 0 10px; }
+window#waybar.empty #window { background: transparent; }
+
+/* ---- Clock ---- */
+#clock {
+  color: @mauve;
+  font-weight: 600;
+  padding: 0 14px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+}
+
+/* ---- Right side ---- */
+#custom-media,
+#pulseaudio,
+#network,
+#language,
+#custom-notifications,
+#tray {
+  padding: 0 11px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  color: @text;
+  transition: all 0.18s ease;
+}
+
+#clock:hover,
+#custom-media:hover,
+#pulseaudio:hover,
+#network:hover,
+#language:hover,
+#custom-notifications:hover {
+  background: rgba(203, 166, 247, 0.18);
+}
+
+#custom-media          { color: @green; }
+#custom-media.paused,
+#custom-media.stopped  { color: @overlay1; }
+
+#pulseaudio            { color: @blue; }
+#pulseaudio.muted      { color: @overlay1; }
+
+/* fixed width so changing throughput never resizes the block */
+#network {
+  color: @mauve;
+  min-width: 168px;
+}
+#network.disconnected  { color: @red; min-width: 0; }
+
+#language              { color: @peach; }
+
+#custom-notifications.notification { color: @yellow; }
+#custom-notifications.none         { color: @overlay1; }
+#custom-notifications.dnd          { color: @crust; background: @red; }
+
+#custom-power {
+  color: @mauve;
+  padding: 0 13px 0 11px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+}
+#custom-power:hover { background: @red; color: @crust; }
+
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background: @red;
+  border-radius: 8px;
+}
+
+tooltip {
+  background: @mantle;
+  border: 1px solid @mauve;
+  border-radius: 10px;
+}
+tooltip label { color: @text; padding: 4px; }

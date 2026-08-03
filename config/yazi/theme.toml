@@ -1,0 +1,7 @@
+# ~/.config/yazi/theme.toml
+# Install the flavor first:  ya pkg add yazi-rs/flavors:catppuccin-mocha
+# Keep this file to ONLY [flavor] unless you want to override specific styles.
+
+[flavor]
+dark  = "catppuccin-mocha"
+light = "catppuccin-mocha"   # force mocha even if a light appearance is detected

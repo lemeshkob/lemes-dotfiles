@@ -1,0 +1,94 @@
+* {
+    base:        #1e1e2e;
+    mantle:      #181825;
+    crust:       #11111b;
+    surface0:    #313244;
+    surface1:    #45475a;
+    text:        #cdd6f4;
+    subtext0:    #a6adc8;
+    overlay1:    #7f849c;
+    mauve:       #cba6f7;
+
+    background-color:   transparent;
+    text-color:         @text;
+
+    margin:     0;
+    padding:    0;
+    spacing:    0;
+}
+
+window {
+    location:       center;
+    anchor:         center;
+    width:          640px;
+    border-radius:  16px;
+    background-color: @base;
+    border:         2px;
+    border-color:   @mauve;
+}
+
+mainbox {
+    padding: 16px;
+}
+
+inputbar {
+    background-color:   @mantle;
+    border-radius:      12px;
+    padding:            12px 16px;
+    spacing:            10px;
+    children:           [ prompt, entry ];
+}
+
+prompt {
+    text-color: @mauve;
+}
+
+entry {
+    placeholder:        "Search…";
+    placeholder-color:  @overlay1;
+    text-color:         @text;
+}
+
+listview {
+    margin:     14px 0 0 0;
+    lines:      8;
+    columns:    1;
+    fixed-height: false;
+    scrollbar:  false;
+    spacing:    4px;
+}
+
+element {
+    padding:        10px 12px;
+    border-radius:  10px;
+    spacing:        10px;
+}
+
+element normal.normal {
+    text-color: @text;
+}
+
+element selected.normal {
+    background-color:   @mauve;
+    text-color:         @crust;
+}
+
+element-icon {
+    size:               1.1em;
+    vertical-align:     0.5;
+}
+
+element-text {
+    vertical-align:     0.5;
+}
+
+message {
+    margin:     12px 0 0 0;
+}
+
+textbox {
+    background-color:   @surface0;
+    text-color:         @text;
+    padding:            10px;
+    border-radius:      10px;
+}

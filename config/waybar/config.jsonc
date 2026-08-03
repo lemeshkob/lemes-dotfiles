@@ -1,0 +1,157 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "spacing": 6,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "modules-left": [
+    "custom/ws1",
+    "custom/ws2",
+    "custom/ws3",
+    "custom/ws4",
+    "custom/ws5",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/media",
+    "pulseaudio",
+    "network",
+    "hyprland/language",
+    "custom/notifications",
+    "tray",
+    "custom/power"
+  ],
+  "custom/ws1": {
+    "exec": "~/.config/waybar/scripts/ws.sh 1",
+    "return-type": "json",
+    "interval": 3,
+    "signal": 8,
+    "format": "{text}",
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })' >/dev/null 2>&1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })' >/dev/null 2>&1",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })' >/dev/null 2>&1"
+  },
+  "custom/ws2": {
+    "exec": "~/.config/waybar/scripts/ws.sh 2",
+    "return-type": "json",
+    "interval": 3,
+    "signal": 8,
+    "format": "{text}",
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 2 })' >/dev/null 2>&1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })' >/dev/null 2>&1",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })' >/dev/null 2>&1"
+  },
+  "custom/ws3": {
+    "exec": "~/.config/waybar/scripts/ws.sh 3",
+    "return-type": "json",
+    "interval": 3,
+    "signal": 8,
+    "format": "{text}",
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 3 })' >/dev/null 2>&1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })' >/dev/null 2>&1",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })' >/dev/null 2>&1"
+  },
+  "custom/ws4": {
+    "exec": "~/.config/waybar/scripts/ws.sh 4",
+    "return-type": "json",
+    "interval": 3,
+    "signal": 8,
+    "format": "{text}",
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })' >/dev/null 2>&1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })' >/dev/null 2>&1",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })' >/dev/null 2>&1"
+  },
+  "custom/ws5": {
+    "exec": "~/.config/waybar/scripts/ws.sh 5",
+    "return-type": "json",
+    "interval": 3,
+    "signal": 8,
+    "format": "{text}",
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 5 })' >/dev/null 2>&1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })' >/dev/null 2>&1",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })' >/dev/null 2>&1"
+  },
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 50,
+    "separate-outputs": true
+  },
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip": false,
+    "on-click": "gsimplecal"
+  },
+  "custom/media": {
+    "format": "{icon} {text}",
+    "format-icons": {
+      "Playing": "",
+      "Paused": "",
+      "Stopped": "",
+      "default": ""
+    },
+    "return-type": "json",
+    "max-length": 42,
+    "escape": true,
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl stop",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " muted",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "scroll-step": 5,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+  "network": {
+    "interval": 2,
+    "format-wifi": "  ↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
+    "format-ethernet": "  ↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
+    "format-disconnected": " offline",
+    "tooltip-format-wifi": "{essid}  ({signalStrength}%)\n{ifname}   {ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}   {gwaddr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "kitty -e nmtui"
+  },
+  "hyprland/language": {
+    "format": " {short}",
+    "on-click": "hyprctl switchxkblayout current next >/dev/null 2>&1"
+  },
+  "custom/notifications": {
+    "format": "{icon} {text}",
+    "format-icons": {
+      "notification": "",
+      "none": "",
+      "dnd": ""
+    },
+    "return-type": "json",
+    "exec-if": "which dunstctl",
+    "exec": "~/.config/waybar/scripts/notifications.sh",
+    "interval": 2,
+    "on-click": "dunstctl set-paused toggle",
+    "on-click-right": "dunstctl history-pop"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/powermenu.sh"
+  }
+}

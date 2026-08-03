@@ -1,0 +1,6 @@
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --asterisks --sessions /usr/share/wayland-sessions --cmd start-hyprland --window-padding 2 --container-padding 2 --theme 'border=magenta;text=white;prompt=magenta;time=magenta;action=blue;button=magenta;container=black;input=white'"
+user = "greeter"

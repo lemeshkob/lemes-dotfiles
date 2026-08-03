@@ -1,0 +1,6 @@
+# Catppuccin Mocha rice: ua-utf, but the Backspace key sends DEL (0x7f)
+# instead of ^H / Ctrl-H (0x08). tuigreet (crossterm, raw mode) reads 0x08 as
+# Ctrl+H and ignores it, so stock "ua-utf" can't delete password characters.
+# This is the standard Backspace=DEL convention (Linux Keyboard-and-Console HOWTO).
+include "ua-utf.map"
+keycode 14 = Delete
