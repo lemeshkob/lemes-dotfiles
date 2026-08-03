@@ -11,28 +11,46 @@ Accent: **mauve** `#cba6f7`. Font: JetBrainsMono Nerd Font.
 ```sh
 git clone git@github.com:lemeshkob/lemes-dotfiles.git
 cd lemes-dotfiles
-./install.sh            # dotfiles + packages
+./install.sh --check    # report what this machine needs, change nothing
+./install.sh            # rice packages + dotfiles + zsh
+./install.sh --extras   # + my personal apps (steam, browsers, editors, …)
 ./install.sh --system   # + greeter, Plymouth, vconsole/keymap, boot cmdline
 ```
 
-Run as your **normal user** (it `sudo`s where needed). Anything it would
-overwrite is backed up to `~/.rice-backup-<timestamp>/`. Re-runnable.
+Flags combine. Run as your **normal user** (it `sudo`s where needed). Anything
+it would overwrite is backed up to `~/.rice-backup-<timestamp>/`. Re-runnable.
 
-What it does, in order: bootstraps `yay` → installs native packages → installs
-AUR packages → copies dotfiles → (with `--system`) installs the system files,
-disables other display managers, enables `greetd`+`vtcolors`, and runs the
-Plymouth setup (which also adds NVIDIA early-KMS modules, the `splash` cmdline,
-and regenerates the initramfs).
+**Start with `--check`.** It runs the preflight alone: detects your CPU vendor,
+GPU vendor and bootloader, prints the exact package list it would install, and
+exits without touching anything.
+
+What a real run does, in order: preflight → bootstraps `yay` → installs native
+packages → installs AUR packages → copies dotfiles → installs oh-my-zsh and sets
+zsh as your login shell → (with `--system`) installs the system files, disables
+other display managers, enables `greetd`+`vtcolors`, and runs the Plymouth setup
+(which adds early-KMS modules, the `splash` cmdline, and regenerates the
+initramfs).
+
+The preflight adapts the install to your hardware rather than assuming mine: it
+swaps `amd-ucode` ↔ `intel-ucode` for your CPU, drops `nvidia-open-dkms` /
+`libva-nvidia-driver` and the `nvidia_drm.modeset=1` cmdline on non-NVIDIA GPUs,
+and skips the Plymouth boot-entry edit if you're not on systemd-boot.
 
 ## What's inside
 
 | Path | Goes to | Notes |
 |------|---------|-------|
-| `config/` | `~/.config/` | hypr, waybar (+scripts), rofi, kitty, dunst, btop, gtk-3.0, qt5/6ct, yazi, spotify-player, gsimplecal, neofetch, `mimeapps.list`. Wallpaper is `config/hypr/wallpaper.png`. |
+| `config/` | `~/.config/` | hypr, waybar (+scripts), rofi, kitty, dunst, gtk-3.0, qt5/6ct, yazi, spotify-player, gsimplecal, neofetch, `mimeapps.list`. Wallpaper is `config/hypr/wallpaper.png`. |
 | `home/` | `~/` | `.zshrc`, `.zshenv`, `.profile`, `.bashrc` |
-| `packages/pacman-explicit.txt` | — | native explicit packages (`pacman -S`) |
-| `packages/aur-explicit.txt` | — | AUR packages (`yay -S`) |
+| `packages/rice.txt` | — | native packages the rice needs (`pacman -S`) |
+| `packages/extras.txt` | — | my personal apps — only with `--extras` |
+| `packages/aur-rice.txt` | — | AUR packages the rice needs (`yay -S`) |
+| `packages/aur-extras.txt` | — | personal AUR apps — only with `--extras` |
 | `system/` | `/` | greetd config, `vconsole.conf`, VT palette, `vtcolors.service`, the `ua-utf-bsdel` keymap, and `setup-plymouth-mocha.sh` |
+
+btop is installed but ships **no config here** — mine is stock (`~/.config/btop`
+holds only an empty `themes/`), so it runs with btop's own default theme rather
+than Mocha.
 
 Hyprland is configured in **Lua** (`config/hypr/hyprland.lua`) — requires
 Hyprland 0.55+. Older versions expect `hyprland.conf` and will ignore this file.

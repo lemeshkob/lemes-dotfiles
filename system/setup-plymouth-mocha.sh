@@ -47,18 +47,30 @@ for png in "$DST"/throbber-*.png "$DST"/progress-*.png "$DST"/animation-*.png; d
 done
 shopt -u nullglob
 
-echo "==> 4/6 mkinitcpio: nvidia early-KMS modules + plymouth hook"
+# install.sh exports HAS_NVIDIA from its preflight; standalone runs re-detect.
+if [ -z "${HAS_NVIDIA:-}" ]; then
+  HAS_NVIDIA=0
+  command -v lspci >/dev/null && lspci | grep -i 'vga\|3d controller' | grep -qi nvidia && HAS_NVIDIA=1
+fi
+
+echo "==> 4/6 mkinitcpio: early-KMS modules + plymouth hook"
 cp -n "$MKINIT" "$MKINIT.bak-plymouth"
-# nvidia modules in initramfs (only if MODULES is still empty)
-sed -i -E 's/^MODULES=\(\)/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)/' "$MKINIT"
+# GPU modules in initramfs (only if MODULES is still empty)
+if [ "$HAS_NVIDIA" -eq 1 ]; then
+  sed -i -E 's/^MODULES=\(\)/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)/' "$MKINIT"
+else
+  echo "   no NVIDIA GPU — leaving MODULES alone (amdgpu/i915 load fine without early KMS)"
+fi
 # plymouth hook right after udev (only if not present yet)
 sed -i -E '/^HOOKS=/{ /plymouth/! s/\budev\b/udev plymouth/ }' "$MKINIT"
 echo "   MODULES -> $(grep '^MODULES' "$MKINIT")"
 echo "   HOOKS   -> $(grep '^HOOKS'   "$MKINIT")"
 
-echo "==> 5/6 kernel cmdline: quiet splash + explicit nvidia modeset"
+echo "==> 5/6 kernel cmdline: quiet splash"
 cp -n "$ENTRY" "$ENTRY.bak-plymouth"
-for flag in quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0 nvidia_drm.modeset=1; do
+CMDLINE_FLAGS=(quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0)
+[ "$HAS_NVIDIA" -eq 1 ] && CMDLINE_FLAGS+=(nvidia_drm.modeset=1)
+for flag in "${CMDLINE_FLAGS[@]}"; do
   grep -qE "^options .*(^| )${flag//./\\.}( |\$)" "$ENTRY" || sed -i "/^options/ s/\$/ $flag/" "$ENTRY"
 done
 echo "   $(grep '^options' "$ENTRY")"
